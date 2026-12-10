@@ -1,12 +1,12 @@
 # Databricks Practice Exam — Project Guide
 
-This is a static browser-based practice exam. It requires no server, build tools, or installation. Keep the folder structure intact and open `databricks_practice_exam.html` in a modern browser.
+This is a static browser-based practice exam based on questionnaires and answer from an existing repository of 'https://github.com/strat-training/databricks-de-associate-certification' . It requires no server, build tools, or installation. Keep the folder structure intact and open `index.html` in a modern browser.
 
 ## Folder structure
 
 ```text
 Databricks-Practice-Exam/
-├── databricks_practice_exam.html   # Main page; connects all files
+├── index.html   # Main page; connects all files
 ├── css/
 │   └── styles.css                  # Colors, layout, typography, responsive styling
 ├── js/
@@ -34,8 +34,8 @@ The main HTML references the files in this order:
 ## Run the website
 
 1. Extract the ZIP package.
-2. Make sure the folders `css`, `js`, `questions`, and `answers` are beside `databricks_practice_exam.html`.
-3. Open `databricks_practice_exam.html` in Chrome, Edge, Firefox, or another modern browser.
+2. Make sure the folders `css`, `js`, `questions`, and `answers` are beside `index.html`.
+3. Open `index.html` in Chrome, Edge, Firefox, or another modern browser.
 4. If you update a file, save it and refresh the browser.
 
 ## Where to edit
@@ -84,7 +84,7 @@ When adding a question, add a matching answer-key entry with the **same ID**. Th
 
 This file controls the exam setup, random question order, answer selection, navigation, flagging, submission, scoring, results, and answer review. Edit this file only when you want to change the app's behavior.
 
-### Change the page title or file paths — `databricks_practice_exam.html`
+### Change the page title or file paths — `index.html`
 
 The main HTML contains the page structure and references the CSS, question bank, answer key, and app JavaScript. If you rename a file or folder, update its corresponding `href` or `src` path here.
 
