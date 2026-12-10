@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A browser-based Databricks certification practice exam with seven study domains.">
+    <title>Databricks Practice Exam</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand brand-link" href="databricks_practice_exam.html" aria-label="Databricks Practice Exam home" title="Go to home">
+            <span class="logo" aria-hidden="true">D</span>
+            <span class="brand-copy">
+                <strong>Databricks Practice Exam</strong>
+                <small>Certification study workspace</small>
+            </span>
+        </a>
+        <div class="header-meta">
+            <small>150 questions <span aria-hidden="true">·</span> 7 domains</small>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section id="setup">
+            <div class="hero">
+                <div class="hero-copy">
+                    <div class="eyebrow">Your exam simulator</div>
+                    <h1>Practice with purpose.</h1>
+                    <p>Review all seven domains using the questions, choices, answer keys, and explanations from your uploaded Markdown files. Choose a practice session or simulate a full exam.</p>
+                </div>
+                <div class="pill">150 source questions</div>
+            </div>
+
+            <div class="grid">
+                <div class="panel setup-panel">
+                    <h2>Set up your session</h2>
+                    <p class="sub">Customize the exam before you begin.</p>
+
+                    <div class="label">Choose a mode</div>
+                    <div class="mode-row">
+                        <button class="mode active" id="practiceMode" onclick="setMode('practice')">
+                            <b>📘 Practice Mode</b>
+                            <span>Answer keys and explanations appear after you finish the session.</span>
+                        </button>
+                        <button class="mode" id="examMode" onclick="setMode('exam')">
+                            <b>📝 Exam Mode</b>
+                            <span>No answer reveal until you submit the exam.</span>
+                        </button>
+                    </div>
+
+                    <div class="field">
+                        <label for="count">Number of questions</label>
+                        <select id="count">
+                            <option value="all">All available questions</option>
+                            <option value="20">20 questions</option>
+                            <option value="40">40 questions</option>
+                            <option value="60">60 questions</option>
+                            <option value="90">90 questions</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <div class="label">Domains included</div>
+                        <div class="domains" id="domains"></div>
+                    </div>
+
+                    <div class="note">Question order is randomized each session, but answer choices always stay in A, B, C, D order. In both modes, correct answers and explanations are hidden while answering and are revealed after you submit the session. You can move between questions, change answers, flag items, and submit when ready.</div>
+                    <button class="primary full" onclick="startExam()">Start practice exam <span aria-hidden="true">→</span></button>
+                </div>
+
+                <div class="overview-column">
+                    <div class="panel">
+                        <h2>Your question bank</h2>
+                        <p class="sub">All uploaded domains are included.</p>
+                        <div class="statrow">
+                            <div class="stat"><b>150</b><span>Total questions</span></div>
+                            <div class="stat"><b>7</b><span>Domains</span></div>
+                            <div class="stat"><b>100%</b><span>Source coverage</span></div>
+                        </div>
+                        <div class="note" id="bestScore">Your best saved result will appear here after your first completed session. Results are saved in this browser.</div>
+                    </div>
+
+                    <div class="panel domain-panel">
+                        <h2>Exam domains</h2>
+                        <p class="sub">Coverage and question counts from the files.</p>
+                        <div id="domainSummary"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="exam">
+            <div class="examtop">
+                <div class="exam-heading">
+                    <div class="eyebrow" id="sessionLabel">Practice mode</div>
+                    <strong id="progressText">Question 1 of 20</strong>
+                </div>
+                <div class="exam-actions">
+                    <span class="tag" id="answeredText">0 answered</span>
+                    <button class="outline" onclick="confirmFinish()">Submit exam</button>
+                </div>
+            </div>
+
+            <div class="progress"><div id="progressBar"></div></div>
+
+            <div class="examgrid">
+                <div class="panel question-card">
+                    <div class="qmeta">
+                        <span class="tag" id="domainTag"></span>
+                        <span id="qid"></span>
+                        <span class="tag hidden" id="flagTag">⚑ Flagged</span>
+                    </div>
+                    <div class="qtitle" id="questionText"></div>
+                    <div id="choices"></div>
+                    <div class="feedback" id="feedback"></div>
+                    <div class="nav">
+                        <button class="secondary" id="prevBtn" onclick="move(-1)">← Previous</button>
+                        <div class="nav-actions">
+                            <button class="outline" id="flagBtn" onclick="toggleFlag()">⚑ Flag</button>
+                            <button class="primary" id="nextBtn" onclick="move(1)">Next →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="side">
+                    <div class="panel">
+                        <h3>Question navigator</h3>
+                        <div class="qgrid" id="qgrid"></div>
+                        <div class="legend">
+                            <span><i class="dot answered-dot"></i>Answered</span>
+                            <span><i class="dot flagged-dot"></i>Flagged</span>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Session details</h3>
+                        <div class="stat"><b id="sideTotal">20</b><span>Questions in session</span></div>
+                        <div class="stat compact-stat"><b id="sideAnswered">0</b><span>Answered</span></div>
+                        <div class="stat compact-stat"><b id="sideRemaining">20</b><span>Remaining</span></div>
+                        <button class="primary full" onclick="confirmFinish()">Finish &amp; submit</button>
+                        <button class="outline full" onclick="backToSetup()">Exit session</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="panel result" id="results">
+            <div class="result-head">
+                <div class="eyebrow">Session complete</div>
+                <div class="score" id="scorePct">0%</div>
+                <h2 id="resultTitle">Your result</h2>
+                <p id="resultSubtitle"></p>
+                <div class="resultstats">
+                    <div class="stat"><b id="correctCount">0</b><span>Correct</span></div>
+                    <div class="stat"><b id="incorrectCount">0</b><span>Incorrect</span></div>
+                    <div class="stat"><b id="skippedCount">0</b><span>Unanswered</span></div>
+                </div>
+                <div class="result-actions">
+                    <button class="primary" onclick="showReview()">Review answers &amp; explanations</button>
+                    <button class="outline" onclick="backToSetup()">Back to setup</button>
+                    <button class="secondary" onclick="retake()">Retake with new random order</button>
+                </div>
+            </div>
+            <div id="breakdownWrap"></div>
+            <div class="review-section hidden" id="review">
+                <h2>Answer review</h2>
+                <p class="sub">Correct answers and explanations for every question in this session.</p>
+                <div id="reviewList"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>Built from the seven Databricks domain Markdown files you uploaded. This is a study tool, not an official certification exam.</footer>
+
+    <script src="questions/domains/domain-1.js"></script>
+    <script src="questions/domains/domain-2.js"></script>
+    <script src="questions/domains/domain-3.js"></script>
+    <script src="questions/domains/domain-4.js"></script>
+    <script src="questions/domains/domain-5.js"></script>
+    <script src="questions/domains/domain-6.js"></script>
+    <script src="questions/domains/domain-7.js"></script>
+    <script src="questions/question-bank.js"></script>
+    <script src="answers/answer-key.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
